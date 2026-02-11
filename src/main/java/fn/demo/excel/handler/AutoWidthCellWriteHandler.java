@@ -1,0 +1,43 @@
+package fn.demo.excel.handler;
+
+import com.alibaba.excel.write.handler.CellWriteHandler;
+import com.alibaba.excel.write.handler.context.CellWriteHandlerContext;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.Sheet;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class AutoWidthCellWriteHandler implements CellWriteHandler {
+    private static final int PADDING = 4;
+
+    private final Map<Integer, Map<Integer, Integer>> maxColumnWidthMap = new HashMap<>();
+
+    @Override
+    public void afterCellDispose(CellWriteHandlerContext context) {
+        Cell cell = context.getCell();
+        int sheetIndex = context.getWriteSheetHolder().getSheetNo();
+        int columnIndex = cell.getColumnIndex();
+        String cellValue = cell.toString();
+
+        int len = getCellLength(cellValue);
+
+        maxColumnWidthMap
+                .computeIfAbsent(sheetIndex, k -> new HashMap<>())
+                .merge(columnIndex, len, Math::max);
+
+        // 实时设置列宽
+        Sheet sheet = context.getWriteSheetHolder().getSheet();
+        int width = maxColumnWidthMap.get(sheetIndex).get(columnIndex);
+        sheet.setColumnWidth(columnIndex, Math.min((width + PADDING) * 256, 255 * 256));
+    }
+
+    private int getCellLength(String cellValue) {
+        if (cellValue == null) return 0;
+        int len = 0;
+        for (char c : cellValue.toCharArray()) {
+            len += (c > 255) ? 2 : 1; // zh:2, other:1
+        }
+        return len;
+    }
+}
