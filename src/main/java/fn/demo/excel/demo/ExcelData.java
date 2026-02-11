@@ -8,10 +8,6 @@ import lombok.Data;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * @author chenshoufeng
- * @since 2026/2/10 下午3:57
- **/
 @Data
 public class ExcelData {
     @ExcelIgnore

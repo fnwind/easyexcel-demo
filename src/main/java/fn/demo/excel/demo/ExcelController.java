@@ -10,14 +10,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.print.attribute.standard.PrinterURI;
 import java.nio.file.Path;
 import java.util.Locale;
 
-/**
- * @author chenshoufeng
- * @since 2026/2/11 下午1:38
- **/
 @RestController
 @RequestMapping("/api/excel")
 @RequiredArgsConstructor
